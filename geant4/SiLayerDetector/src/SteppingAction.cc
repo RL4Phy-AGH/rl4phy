@@ -16,5 +16,5 @@ void SteppingAction::UserSteppingAction(const G4Step* step) {
       step->GetPreStepPoint()->GetTouchableHandle()->GetVolume();
   if (!vol || vol->GetLogicalVolume() != fPlateLV) return;
 
-  fEventAction->RecordStep(step);
+  fEventAction->AddStep(step);
 }

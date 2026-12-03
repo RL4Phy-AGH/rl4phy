@@ -70,6 +70,23 @@ public:
   // event and not one per step: a trajectory only means anything whole, and the
   // per-step version cost thousands of round trips per event for the same
   // picture.
+  // Si plate one message per event
+  void SendSiPlate(int event_id, float ekin_in, float ekin_out, float px, float py,
+                   float pz, float edep, bool exited, bool hadronic) {
+    rl4phys::Data packet;
+    auto* event = packet.mutable_si_plate();
+    event->set_event_id(event_id);
+    event->set_ekin_in(ekin_in);
+    event->set_ekin_out(ekin_out);
+    event->set_px(px);
+    event->set_py(py);
+    event->set_pz(pz);
+    event->set_edep(edep);
+    event->set_exited(exited);
+    event->set_hadronic(hadronic);
+    Send(packet);
+  }
+
   void SendTrajectories(const rl4phys::EventTrajectories& trajectories) {
     rl4phys::Data packet;
     *packet.mutable_event_trajectories() = trajectories;

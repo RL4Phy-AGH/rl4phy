@@ -4,18 +4,38 @@
 #include "RunAction.hh"
 #include "SteppingAction.hh"
 
-// The master only merges the workers' files and writes the run metadata.
+#ifdef RL4PHY_ENABLE_GRPC
+#include "GrpcClient.hh"
+#include <grpcpp/grpcpp.h>
+#endif
+
+namespace {
+
+GrpcClient* MakeClient(const G4String& host) {
+#ifdef RL4PHY_ENABLE_GRPC
+  if (host.empty()) return nullptr;
+  return new GrpcClient(grpc::CreateChannel(host, grpc::InsecureChannelCredentials()));
+#else
+  (void)host;
+  return nullptr;
+#endif
+}
+
+}  // namespace
+
+ActionInitialization::ActionInitialization(const G4String& grpcHost)
+    : fGrpcHost(grpcHost) {}
+
 void ActionInitialization::BuildForMaster() const {
-  SetUserAction(new RunAction(fPhysicsList));
+  SetUserAction(new RunAction(MakeClient(fGrpcHost)));
 }
 
 void ActionInitialization::Build() const {
   SetUserAction(new PrimaryGeneratorAction);
-
-  auto* runAction = new RunAction(fPhysicsList);
-  SetUserAction(runAction);
-
-  auto* eventAction = new EventAction(runAction);
+  // One client per thread. RunAction owns it
+  auto* client = MakeClient(fGrpcHost);
+  SetUserAction(new RunAction(client));
+  auto* eventAction = new EventAction(client);
   SetUserAction(eventAction);
   SetUserAction(new SteppingAction(eventAction));
 }
