@@ -1,6 +1,6 @@
 # MUonE
 
-The MUonE Geant4 application, plus its Dockerfile.
+The MUonE Geant4 application. Its image is built by `docker/geant.Dockerfile`.
 
 ## Geometry
 
@@ -64,7 +64,7 @@ Both commands above need the Geant4 data files present, not only the beam run:
 `--export-gdml` also calls `Initialize()`, which builds the physics tables and
 reads the nuclear and cross-section data. Locally they come with the Geant4
 install (the `GEANT4_INSTALL_DATA=ON` build), so it just works. The container
-image ships without data, so you mount them at `/data` (see the Dockerfile), and
+image ships without data, so you mount them at `/data` (see `docker/geant.Dockerfile`), and
 the dataset versions have to match the ones Geant4 11.3 expects.
 
 ### Verification

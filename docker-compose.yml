@@ -21,7 +21,8 @@ services:
   rerun:
     build:
       context: .
-      dockerfile: python/Dockerfile
+      dockerfile: docker/python.Dockerfile
+      target: rerun
     command: rerun --serve-web --bind 0.0.0.0 --port 9876 --web-viewer-port 9090 --server-memory-limit 1GiB
     ports:
       - "9090:9090"
@@ -35,7 +36,8 @@ services:
   python:
     build:
       context: .
-      dockerfile: python/Dockerfile
+      dockerfile: docker/python.Dockerfile
+      target: server
     ports:
       - "50051:50051"
     environment:
@@ -50,7 +52,7 @@ services:
   geant:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/geant.Dockerfile
     depends_on:
       g4data:
         condition: service_completed_successfully

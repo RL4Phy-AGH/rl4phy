@@ -16,7 +16,7 @@ streams its results over gRPC to the Python receiver, which visualises them in R
 
 The links point at the exact Geant4 commit the copy was taken from, so
 `diff -r` against that tree must come back empty. The Docker image builds
-everything against Geant4 11.3.2 (`Dockerfile.base`); the 11.2.2 copy of B1
+everything against Geant4 11.3.2 (`docker/geant4-base.Dockerfile`); the 11.2.2 copy of B1
 compiles against it unchanged.
 
 ## What an integration consists of
@@ -471,7 +471,7 @@ both ways.
 
 ## Docker: two lines
 
-In the root `Dockerfile`, next to the existing lines: install the binary in the
+In `docker/geant.Dockerfile`, next to the existing lines: install the binary in the
 `RUN` that builds `/app/geant4/G4Examples`, and copy the example's macros into
 `/work`:
 
@@ -720,7 +720,7 @@ mid-macro: `run1.mac` prints `Geometry sent over gRPC: N bytes` four times, once
 | `CMakeLists.txt` | one line: `rl4phy_add_example(B5)` |
 | `geant4/cmake/RL4PhyExample.cmake` | builds any copied example as `<Name>_rl4phys` |
 | `geant4/cmake/RL4PhyGrpc.cmake` | gRPC discovery and the shared `rl4phy_proto` stubs |
-| `Dockerfile` | installs `B5_rl4phys`, ships `B5/run1.mac`, `B5/run2.mac` |
+| `docker/geant.Dockerfile` | installs `B5_rl4phys`, ships `B5/run1.mac`, `B5/run2.mac` |
 
 ---
 
@@ -752,7 +752,7 @@ own.
    the example's actions, call the base method first, never edit `<Name>/`.
 4. **One line in `CMakeLists.txt`**: `rl4phy_add_example(<Name>)`. The helper does
    sources, headers, gRPC and macros.
-5. **Two lines in the `Dockerfile`**: `install` the new binary next to the existing
+5. **Two lines in `docker/geant.Dockerfile`**: `install` the new binary next to the existing
    ones, `COPY` the macros it ships into `/work/<Name>/`.
 6. **One branch in `python/server.py`**, on `request.WhichOneof("payload")`.
    Geometry and trajectories are already handled.

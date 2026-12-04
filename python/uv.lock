@@ -945,6 +945,9 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+viewer = [
+    { name = "rerun-sdk" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -964,6 +967,7 @@ dev = [
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "ruff", specifier = ">=0.14.0" },
 ]
+viewer = [{ name = "rerun-sdk", specifier = ">=0.26.0" }]
 
 [[package]]
 name = "ruff"
