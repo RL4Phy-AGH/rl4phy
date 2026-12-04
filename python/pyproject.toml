@@ -17,6 +17,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8.0.0", "ruff>=0.14.0"]
+viewer = ["rerun-sdk>=0.26.0"]
 
 [tool.uv]
 package = false

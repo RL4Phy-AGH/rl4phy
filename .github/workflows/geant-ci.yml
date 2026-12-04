@@ -5,14 +5,14 @@ on:
     paths:
       - 'geant4/**'
       - 'proto/**'
-      - 'Dockerfile'
+      - 'docker/geant.Dockerfile'
       - '.github/workflows/geant-ci.yml'
   push:
     branches: [main]
     paths:
       - 'geant4/**'
       - 'proto/**'
-      - 'Dockerfile'
+      - 'docker/geant.Dockerfile'
 
 concurrency:
   group: geant-ci-${{ github.ref }}
@@ -31,7 +31,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ./Dockerfile
+          file: ./docker/geant.Dockerfile
           load: true
           push: false
           tags: rl4phy-geant:ci
