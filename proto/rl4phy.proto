@@ -99,7 +99,22 @@ message Data
         EventStepHits event_step_hits = 6;
         B5Event b5_event = 3;
         EventTrajectories event_trajectories = 4;
+        SiPlateEvent si_plate = 5;
     }
+}
+
+// SiLayerDetector
+message SiPlateEvent
+{
+    int32 event_id = 1;
+    float ekin_in = 2;   // kinetic energy at the first step inside vlo
+    float ekin_out = 3;  // kinetic energy at the last step inside vol
+    float px = 4;        // momentum at last step
+    float py = 5;
+    float pz = 6;
+    float edep = 7;      // all deposits in the plate
+    bool exited = 8;     // the primary left through the vol
+    bool hadronic = 9;   // has the primary had a hadronic process
 }
 
 message Reply {}
