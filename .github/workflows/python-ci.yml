@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'python/**'
+      - 'docker/python.Dockerfile'
       - '.github/workflows/python-ci.yml'
   push:
     branches: [main]
     paths:
       - 'python/**'
+      - 'docker/python.Dockerfile'
 
 concurrency:
   group: python-ci-${{ github.ref }}
